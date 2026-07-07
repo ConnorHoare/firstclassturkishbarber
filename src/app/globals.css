@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-bebas: var(--font-bebas);
+  --font-barlow: var(--font-barlow);
+  --font-cormorant: var(--font-cormorant);
+
+  --color-ink: #17130f;
+  --color-ink-2: #1c1712;
+  --color-ink-3: #211b15;
+  --color-ink-4: #191410;
+  --color-ink-5: #2d251c;
+
+  --color-gold: #c8a24d;
+  --color-gold-light: #d8b45f;
+  --color-gold-lighter: #e6cd84;
+
+  --color-cream: #f4ece0;
+  --color-cream-soft: #d9cbb4;
+  --color-cream-dim: #c9bba6;
+  --color-cream-dimmer: #a99a80;
+  --color-cream-quote: #e7dcc8;
+
+  --color-tan: #b09a76;
+  --color-brown-light: #9c8c72;
+  --color-brown: #8f8069;
+  --color-brown-dark: #6f6353;
+  --color-brown-darker: #4f4638;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  a {
+    color: var(--color-gold-light);
+  }
+  a:hover {
+    color: var(--color-gold-lighter);
+  }
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgb(244 236 224 / 35%);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease both;
+}
+.animate-marquee {
+  animation: marquee 26s linear infinite;
+}
